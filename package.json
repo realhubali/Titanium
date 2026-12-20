@@ -1,0 +1,15 @@
+{
+  "name": "titanium-idle-mafia-macro",
+  "version": "1.0.0",
+  "description": "Titanium desktop interface for Idle Mafia automation",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.7.5"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

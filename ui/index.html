@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titanium</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="windowbar"><span class="window-brand">◆ TITANIUM</span><div class="window-actions"><button id="minimize" aria-label="Minimize">—</button><button id="maximize" aria-label="Maximize">□</button><button id="close" aria-label="Close">×</button></div></div>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">ϟ</div><div><div class="brand-name">TITANIUM</div><div class="brand-sub">IDLE MAFIA AUTOMATION</div></div></div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-item" data-page="logs"><span>▤</span>Activity Log</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span>Settings</button>
+      <button class="nav-item" data-page="about"><span>ⓘ</span>About</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="ready-dot"></span><span>UI Preview</span><small>v1.0.0</small></div>
+  </aside>
+
+  <main class="main">
+    <section class="page active" id="page-dashboard">
+      <header class="page-header"><div><h1>Automation dashboard</h1><p>Manage your Idle Mafia routines</p></div><div class="status-pill"><i id="status-dot"></i><b id="status-text">STOPPED</b></div></header>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon">🛒</div><div><label>SHOP ITEMS BOUGHT</label><strong id="shop-total">0</strong></div></article>
+        <article class="stat-card"><div class="stat-icon">♟</div><div><label>STAMINA DONATED</label><strong id="stamina-total">0</strong></div></article>
+        <article class="stat-card"><div class="stat-icon">▤</div><div><label>MONEY DEPOSITED</label><strong id="money-total">$0</strong></div></article>
+        <article class="stat-card"><div class="stat-icon">🐾</div><div><label>TRAINER CYCLES</label><strong id="trainer-total">0</strong></div></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel automation-panel"><div class="panel-heading"><span class="heading-icon">▶</span><h2>Automation controls</h2></div>
+          <div class="automation-row"><div class="row-icon">🛒</div><div class="row-copy"><b>Auto Shop</b><small>Purchase items from the shop</small></div><label class="switch"><input type="checkbox" id="autoShop" checked><span></span></label></div>
+          <div class="automation-row"><div class="row-icon">▤</div><div class="row-copy"><b>Bank Deposit</b><small>Deposit money to the bank</small></div><label class="switch"><input type="checkbox" id="bankDeposit"><span></span></label></div>
+          <div class="automation-row"><div class="row-icon">♟</div><div class="row-copy"><b>Family Stamina</b><small>Donate stamina to your family</small></div><label class="switch"><input type="checkbox" id="familyStamina" checked><span></span></label></div>
+          <div class="automation-row"><div class="row-icon">🐾</div><div class="row-copy"><b>Animal Trainer</b><small>Complete animal training cycles</small></div><label class="switch"><input type="checkbox" id="animalTrainer" checked><span></span></label></div>
+        </section>
+        <section class="panel session-panel"><div class="panel-heading"><span class="heading-icon">∿</span><h2>Session status</h2></div><div class="session-state"><div class="stop-ring">■</div><h2 id="session-title">Not running</h2><p id="session-next">UI preview — automation not connected</p></div><div class="session-buttons"><button class="primary-button" id="start-button">▶ &nbsp; START</button><button class="secondary-button" id="stop-button">■ &nbsp; STOP</button></div></section>
+      </div>
+      <section class="panel recent-panel"><div class="panel-heading"><span class="heading-icon">☷</span><h2>Recent activity</h2><button class="text-button" data-goto="logs">View full activity log&nbsp; →</button></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>AUTOMATION</th><th>EVENT</th><th>DETAILS</th></tr></thead><tbody id="recent-body"><tr class="empty-row"><td colspan="4">No activity yet. Your events will appear here.</td></tr></tbody></table></div></section>
+      <div class="preview-note">PREVIEW MODE · Controls and log storage work, but game automation is not connected yet.</div>
+    </section>
+
+    <section class="page" id="page-logs"><header class="page-header"><div><h1>Activity log</h1><p>A timestamped record of Titanium activity</p></div><button class="secondary-button small-button" id="clear-logs">Clear history</button></header>
+      <div class="stats-grid log-stats"><article class="stat-card"><div class="stat-icon">🛒</div><div><label>SHOP ITEMS BOUGHT</label><strong id="log-shop-total">0</strong></div></article><article class="stat-card"><div class="stat-icon">♟</div><div><label>STAMINA DONATED</label><strong id="log-stamina-total">0</strong></div></article><article class="stat-card"><div class="stat-icon">▤</div><div><label>MONEY DEPOSITED</label><strong id="log-money-total">$0</strong></div></article><article class="stat-card"><div class="stat-icon">🐾</div><div><label>TRAINER CYCLES</label><strong id="log-trainer-total">0</strong></div></article></div>
+      <section class="panel log-panel"><div class="panel-heading"><h2>All events</h2><span class="muted" id="event-count">0 events</span></div><div class="table-wrap"><table><thead><tr><th>DATE & TIME</th><th>AUTOMATION</th><th>EVENT</th><th>DETAILS</th><th>STATUS</th></tr></thead><tbody id="logs-body"><tr class="empty-row"><td colspan="5">No events recorded yet.</td></tr></tbody></table></div></section>
+    </section>
+
+    <section class="page" id="page-settings"><header class="page-header"><div><h1>Settings</h1><p>Configure Titanium preferences</p></div></header><section class="panel settings-panel"><div class="panel-heading"><span class="heading-icon">⚙</span><h2>Emergency stop</h2></div><div class="setting-row"><div><b>Emergency stop key</b><p>Choose the key you want to use to stop the macro.</p></div><div class="key-control"><input id="emergency-key" value="F12" readonly><button class="secondary-button" id="capture-key">Change key</button></div></div><div class="setting-hint">This setting is saved locally. It will be connected to the automation process in the next integration stage.</div><div class="settings-footer"><button class="primary-button" id="save-settings">Save settings</button><span id="settings-feedback"></span></div></section></section>
+
+    <section class="page" id="page-about"><header class="page-header"><div><h1>About Titanium</h1><p>Application information</p></div></header><section class="panel about-card"><div class="about-mark">ϟ</div><h2>TITANIUM</h2><p class="about-tagline">IDLE MAFIA AUTOMATION</p><div class="about-divider"></div><h3>Idle Mafia Macro made by Ali</h3><p class="muted">A desktop control interface for the Titanium Idle Mafia macro.</p><span class="version-chip">Version 1.0.0 · UI preview</span></section></section>
+  </main>
+  <script src="app.js"></script>
+</body></html>
